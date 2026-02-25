@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد مريم</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+background: radial-gradient(ellipse at bottom,#1b2735 0%,#090a0f 100%);
+min-height:100vh;
+font-family:'Cinzel',serif;
+color:white;
+overflow-x:hidden;
+}
+
+.star{position:absolute;background:white;border-radius:50%;opacity:0.8;animation:twinkle 2s infinite ease-in-out;}
+@keyframes twinkle{0%,100%{opacity:0.3;transform:scale(0.8);}50%{opacity:1;transform:scale(1.2);}}
+
+.section{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;width:100%;padding:20px;}
+.section.active{display:flex;}
+
+svg.text-curve{width:600px;height:120px;overflow:visible;margin-bottom:30px;}
+svg.text-curve text{font-family:'Pacifico',cursive;font-size:32px;fill:#fff;text-shadow:0 0 20px #ff69b4,0 0 40px #d63384;}
+
+.layer{
+border-radius:15px;
+margin:5px auto;
+display:block;
+opacity:0;
+transform:translateY(-300px);
+}
+
+.layer:nth-child(1){animation:drop 0.8s ease forwards 0.2s;}
+.layer:nth-child(2){animation:drop 0.8s ease forwards 0.8s;}
+.layer:nth-child(3){animation:drop 0.8s ease forwards 1.4s;}
+
+@keyframes drop{
+to{opacity:1;transform:translateY(0);}
+}
+
+.candle{
+position:absolute;
+top:-80px;
+left:50%;
+transform:translate(-50%,-200px);
+font-size:60px;
+font-weight:bold;
+color:#fff;
+opacity:0;
+text-shadow:
+0 0 15px #ffdd55,
+0 0 30px #ffdd55,
+0 0 45px #ff8800,
+0 0 60px #ff8800;
+animation:showCandle 1s ease forwards 2.4s,
+glow 1.5s infinite alternate 3.4s;
+}
+
+@keyframes showCandle{
+to{
+opacity:1;
+transform:translate(-50%,-110px);
+}
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #ffdd55,0 0 20px #ff8800;}
+to{text-shadow:0 0 25px #ffff66,0 0 50px #ff8800;}
+}
+
+.btn{
+padding:18px 40px;
+background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+border:3px solid rgba(255,255,255,0.4);
+color:white;
+font-size:22px;
+font-weight:bold;
+cursor:pointer;
+border-radius:60px;
+text-decoration:none;
+margin-top:30px;
+box-shadow:0 0 30px rgba(102,126,234,0.6);
+}
+.btn:hover{background:linear-gradient(135deg,#764ba2 0%,#667eea 100%);transform:scale(1.1);}
+
+.textarea{
+width:90%;
+max-width:500px;
+height:180px;
+padding:20px;
+border-radius:15px;
+border:2px solid rgba(255,255,255,0.3);
+background:rgba(0,0,0,0.4);
+color:white;
+font-size:18px;
+margin-top:20px;
+resize:none;
+}
+
+.send-btn{
+padding:15px 50px;
+background:linear-gradient(135deg,#11998e 0%,#38ef7d 100%);
+border:none;
+font-size:22px;
+border-radius:35px;
+margin-top:20px;
+cursor:pointer;
+}
+
+.back-btn{margin-top:20px;font-size:18px;color:white;text-decoration:none;}
+.title{font-size:36px;color:#ffd700;text-shadow:0 0 20px rgba(255,215,0,0.6);margin-bottom:20px;}
+
+.info-box{text-align:left;max-width:700px;margin-top:30px;font-size:18px;line-height:1.5;color:#ddd;}
+.info-box h3{color:#ffdd57;}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div class="section home active">
+<svg class="text-curve">
+<path id="curve" d="M 20 100 Q 300 -50 580 100" fill="transparent"/>
+<text width="600">
+<textPath href="#curve" startOffset="50%" text-anchor="middle">
+Happy Birthday to Maryam
+</textPath>
+</text>
+</svg>
+
+<div style="position:relative;margin-bottom:40px;display:flex;flex-direction:column;align-items:center;">
+
+<div class="layer" style="width:160px;height:50px;background:linear-gradient(to right,#84fab0,#8fd3f4);box-shadow:0 0 15px rgba(132,250,176,0.6);"></div>
+
+<div class="layer" style="width:200px;height:60px;background:linear-gradient(to right,#a18cd1,#fbc2eb);box-shadow:0 0 20px rgba(161,140,209,0.6);"></div>
+
+<div class="layer" style="width:240px;height:70px;background:linear-gradient(to right,#ff9a9e,#fad0c4);box-shadow:0 0 25px rgba(255,182,193,0.7);position:relative;">
+<span class="candle">18</span>
+</div>
+
+</div>
+
+<div class="btn" id="showWish">اضغط لكتابة تهنئة</div>
+</div>
+
+<div class="section wish">
+<div class="title">أكتب تهنئتك لمريم</div>
+<form id="wishForm" action="https://formspree.io/f/xykdlzoa" method="POST">
+<input type="hidden" name="subject" value="Birthday greeting for Maryam">
+<textarea class="textarea" name="message" placeholder="اكتب التهنئة الجميلة..." required></textarea>
+<button type="submit" class="send-btn">🚀 إرسال التهنئة</button>
+</form>
+<a href="#" class="back-btn" id="backHome1">← العودة</a>
+</div>
+
+<div class="section thank">
+<div class="title">Thanks for your wishes!</div>
+
+<div class="info-box">
+    <h3>About Sirius (الشعرى اليمانية)</h3>
+    <p>
+        Sirius، المعروف بالعربية باسم <strong>الشعرى اليمانية</strong>، هو ألمع نجم في سماء الليل، 
+        ويقع في كوكبة <strong>الكلب الأكبر</strong> (Canis Major). ويُعرف علميًا باسم Alpha Canis Majoris.
+    </p>
+    <p>
+        تبلغ المسافة بينه وبين الأرض حوالي 8.6 سنة ضوئية، مما يجعله من أقرب النجوم اللامعة إلينا. 
+        ويعود لمعانه الشديد إلى قربه النسبي وسطوعه العالي مقارنة بمعظم النجوم التي نراها بالعين المجردة.
+    </p>
+    <p>
+        الشعرى اليمانية ليس نجمًا منفردًا، بل هو نظام نجمي ثنائي يتكون من:
+        <br>• <strong>Sirius A</strong> — وهو النجم الرئيسي اللامع.
+        <br>• <strong>Sirius B</strong> — قزم أبيض صغير وكثيف جدًا يدور حول Sirius A كل نحو 50 سنة تقريبًا.
+    </p>
+    <p>
+        يظهر النجم بوضوح في ليالي الشتاء في نصف الكرة الشمالي، وغالبًا ما يُلاحظ وكأنه يومض 
+        بألوان متعددة قرب الأفق بسبب تأثير انكسار ضوءه خلال الغلاف الجوي للأرض.
+    </p>
+    <p>
+        كان للشعرى اليمانية مكانة كبيرة في الحضارات القديمة، خاصة عند المصريين القدماء، 
+        حيث ارتبط ظهوره بفيضان نهر النيل وبداية السنة الزراعية.
+    </p>
+    <p>
+        كما ورد ذكره صراحة في القرآن الكريم في قوله تعالى:
+        <em>“وأنه هو ربّ الشعرى”</em> (سورة النجم: 49).
+    </p>
+</div>
+
+<a href="#" class="back-btn" id="backHome2">← العودة للصفحة الرئيسية</a>
+</div>
+
+<script>
+function createStars(){
+const c=document.getElementById('stars');
+for(let i=0;i<150;i++){
+const s=document.createElement('div');
+s.className='star';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.width=Math.random()*3+1+'px';
+s.style.height=s.style.width;
+s.style.animationDelay=Math.random()*2+'s';
+c.appendChild(s);
+}}
+createStars();
+
+const home=document.querySelector('.home');
+const wish=document.querySelector('.wish');
+const thank=document.querySelector('.thank');
+
+document.getElementById('showWish').onclick=()=>{
+home.classList.remove('active');
+wish.classList.add('active');
+};
+
+document.getElementById('backHome1').onclick=()=>{
+wish.classList.remove('active');
+home.classList.add('active');
+};
+
+document.getElementById('wishForm').addEventListener('submit',function(e){
+e.preventDefault();
+wish.classList.remove('active');
+thank.classList.add('active');
+});
+
+document.getElementById('backHome2').onclick=()=>{
+thank.classList.remove('active');
+home.classList.add('active');
+};
+</script>
+
+</body>
+</html>
